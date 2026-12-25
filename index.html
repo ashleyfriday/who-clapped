@@ -87,6 +87,8 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const SECTION = 17;        // people in a zoomed section
 const TRIES = 3;           // area checks before the clapper gets away
 const MIN_LINE = 3, MAX_LINE = 5;
+const EASY = new URLSearchParams(location.search).has('easy'); // easy.html opens index.html?easy: nobody fidgets
+document.title = 'Who Clapped? ' + (EASY ? 'Easy' : 'Hard');
 const FIDGET_GAP = 3;      // average seconds each person sits still between fidgets: lower is a busier, harder crowd
 const BAR = 96;            // pixels kept clear at the bottom for the floating button
 const ROW = .98;           // row spacing, in seat widths
@@ -455,7 +457,7 @@ function start() {
   const full = 4, fade = 3.2; playApplause(full, fade);
   ui('Applause', 'Any moment now it will stop. Listen for the one who doesn’t.');
   const hush = full + fade + rnd(1.2, 3.2);
-  planFidgets(now() + hush + 1.2, now() + hush);
+  if (!EASY) planFidgets(now() + hush + 1.2, now() + hush);
   later(full + fade + .2, () => ui('Silence', 'Wait for it. Watch their hands.'));
   later(hush - LATE_RAISE, () => { // hands go up first, then the sound lands as they meet
     culprit.solo = now() + LATE_RAISE; playClap(culprit, nxOf(culprit), nyOf(culprit), LATE_RAISE);
